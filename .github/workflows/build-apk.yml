@@ -1,0 +1,150 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build APK (Capacitor Android)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Install Capacitor (temporary for CI build)
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Create Capacitor config
+        run: |
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
+            cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.onthi.tracnghiem",
+            "appName": "Ôn Thi Trắc Nghiệm",
+            "webDir": "dist",
+            "android": {
+              "allowMixedContent": false
+            }
+          }
+          EOF
+          fi
+
+      - name: Add and sync Android platform
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Apply tomato mascot launcher icon
+        run: |
+          if [ -f public/tomato-mascot.png ]; then
+            python3 - << 'PYEOF' || true
+          import os, subprocess, sys
+          try:
+              from PIL import Image
+          except ImportError:
+              subprocess.check_call([
+                  sys.executable, "-m", "pip", "install", "--quiet",
+                  "--break-system-packages", "pillow"
+              ])
+              from PIL import Image
+
+          src = Image.open("public/tomato-mascot.png").convert("RGBA")
+          bg_color = (255, 242, 232, 255)  # #fff2e8 pastel peach
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+          res_root = "android/app/src/main/res"
+
+          def make_padded(target_size, scale, background=None):
+              canvas = Image.new("RGBA", (target_size, target_size), background or (0, 0, 0, 0))
+              inner = max(1, int(target_size * scale))
+              resized = src.copy()
+              resized.thumbnail((inner, inner), Image.Resampling.LANCZOS)
+              x = (target_size - resized.width) // 2
+              y = (target_size - resized.height) // 2
+              canvas.paste(resized, (x, y), resized)
+              return canvas
+
+          for folder, (legacy_px, fg_px) in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              if os.path.isdir(out_dir):
+                  legacy = make_padded(legacy_px, 0.80, bg_color).convert("RGB")
+                  legacy.save(os.path.join(out_dir, "ic_launcher.png"))
+                  legacy.save(os.path.join(out_dir, "ic_launcher_round.png"))
+                  fg = make_padded(fg_px, 0.62, None)
+                  fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
+
+          bg_xml = os.path.join(res_root, "values", "ic_launcher_background.xml")
+          if os.path.isfile(bg_xml):
+              with open(bg_xml, "w", encoding="utf-8") as f:
+                  f.write(
+                      '<?xml version="1.0" encoding="utf-8"?>\n'
+                      '<resources>\n'
+                      '    <color name="ic_launcher_background">#fff2e8</color>\n'
+                      '</resources>\n'
+                  )
+          PYEOF
+          fi
+
+      - name: Configure Android SDK and build debug APK
+        run: |
+          if [ -n "$ANDROID_HOME" ]; then
+            echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          elif [ -n "$ANDROID_SDK_ROOT" ]; then
+            echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+          fi
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "APK not found at $APK_PATH"
+            exit 1
+          fi
+          cp "$APK_PATH" OnThiTracNghiem.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OnThiTracNghiem-APK
+          path: OnThiTracNghiem.apk
+          if-no-files-found: error
+          retention-days: 30
