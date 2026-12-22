@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Baloo 2", "Nunito", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --bg: #fff2e8;
+  --card: #fffaf5;
+  --text: #5b4340;
+  --muted: #a58a85;
+  --line: #f5dcd2;
+  --brand: #f6a595;
+  --brand-hover: #f29380;
+  --on-brand: #5b2d28;
+  --head: #fffaf5;
+  --stat-bg: #ffe9e0;
+  --hover: #fff0e8;
+  --ok: #7bb874;
+  --ok-bg: #e6f5e2;
+  --ok-line: #b4dcab;
+  --ok-text: #436e3e;
+  --ok-chip-text: #3b5a37;
+  --bad: #e88aa0;
+  --bad-bg: #fde6ec;
+  --bad-line: #f4b3c2;
+  --bad-text: #9a3f58;
+  --bad-chip-text: #8a2f48;
+  --amber-bg: #ffd9a8;
+  --amber-soft: #fff4e4;
+  --amber-line: #f0c48a;
+  --amber-text: #6b4318;
+  --indigo-bg: #d6c8f3;
+  --indigo-text: #4b3a75;
+  --slate-bg: #efdcd5;
+  --slate-text: #6d524d;
+  --ic1: #d9cce6;
+  --ic2: #f1e6b5;
+  --ic3: #bfe6da;
+  --ic5: #fbd0c4;
+  --dot: rgba(246, 165, 149, 0.22);
+  --shadow: 0 2px 4px rgba(240, 150, 130, 0.10), 0 10px 26px rgba(240, 150, 130, 0.14);
+  --btn-shadow: 0 3px 0 rgba(120, 60, 50, 0.15);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #2b2125;
+  --card: #372b30;
+  --text: #fbeee8;
+  --muted: #cdaea8;
+  --line: #4c3b41;
+  --brand: #f2a597;
+  --brand-hover: #f5b3a6;
+  --on-brand: #4a2420;
+  --head: #372b30;
+  --stat-bg: #43343a;
+  --hover: #443439;
+  --ok: #a6d49d;
+  --ok-bg: #36443a;
+  --ok-line: #7fae78;
+  --ok-text: #e0f3db;
+  --ok-chip-text: #04211e;
+  --bad: #f0a1b4;
+  --bad-bg: #4d3139;
+  --bad-line: #c97d90;
+  --bad-text: #fde4ea;
+  --bad-chip-text: #04211e;
+  --amber-bg: #5c4328;
+  --amber-soft: #433223;
+  --amber-line: #9a7040;
+  --amber-text: #ffe3bf;
+  --indigo-bg: #4c3f6e;
+  --indigo-text: #e8e0ff;
+  --slate-bg: #4f3d42;
+  --slate-text: #e8d6d0;
+  --ic1: #6f5f84;
+  --ic2: #7d7646;
+  --ic3: #4c7f72;
+  --ic5: #94625a;
+  --dot: rgba(242, 165, 151, 0.11);
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.25);
+  --btn-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    background-image: radial-gradient(circle, var(--dot) 2px, transparent 2.5px);
+    background-size: 30px 30px;
+    min-height: 100vh;
+  }
+
+  button:not(:disabled),
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.pastel-card {
+  background-color: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.pastel-btn {
+  box-shadow: var(--btn-shadow);
+  transition: transform 100ms ease, filter 150ms ease, box-shadow 100ms ease;
+}
+
+.pastel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(120, 60, 50, 0.15);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.palette-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.palette-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.palette-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--line);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in {
+    animation: none;
+  }
+}

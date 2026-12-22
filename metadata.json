@@ -1,0 +1,6 @@
+{
+  "name": "EduQuiz Ôn Thi Trắc Nghiệm",
+  "description": "Ứng dụng ôn thi và luyện đề trắc nghiệm từ file Word (.docx) với giao diện tập trung kiểu EduQuiz, bảng điều hướng câu hỏi, đồng hồ, đánh dấu cờ và lưu tiến trình tự động.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
