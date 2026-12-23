@@ -225,7 +225,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
         ref={(el) => {
           cardRefs.current[idx] = el;
         }}
-        className={`pastel-card rounded-[26px] p-5 sm:p-7 transition-colors ${
+        className={`pastel-card rounded-[22px] sm:rounded-[26px] p-4 sm:p-7 transition-colors ${
           layout === 'single' ? 'animate-fade-in' : ''
         }`}
         style={{ borderColor: cardBorder }}
@@ -302,14 +302,14 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
 
         {/* Question prompt */}
         <div
-          className="text-[17px] sm:text-[18.5px] font-bold leading-[1.6] whitespace-pre-wrap break-words"
+          className="text-[16px] sm:text-[18.5px] font-bold leading-[1.55] sm:leading-[1.6] whitespace-pre-wrap break-words"
           style={{ color: 'var(--text)' }}
         >
           <RichContent text={body} onImageClick={onZoomImage} />
         </div>
 
         {/* Choices */}
-        <div className="mt-5 space-y-2.5">
+        <div className="mt-4 sm:mt-5 space-y-2.5">
           {q.choices.map((choice) => {
             const choiceKey = choice.trim().charAt(0).toUpperCase();
             const choiceBody = choice.replace(/^\s*[A-Z]\.\s*/, '');
@@ -382,13 +382,13 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
                 disabled={disabled}
                 onClick={() => handlePick(idx, choiceKey)}
                 style={rowStyle}
-                className={`group w-full min-h-[54px] flex items-center gap-3.5 rounded-[18px] border-2 px-4 py-3 text-left text-[15.5px] font-semibold leading-relaxed transition-transform duration-150 ${
+                className={`group w-full min-h-[48px] sm:min-h-[54px] flex items-center gap-3 sm:gap-3.5 rounded-[16px] sm:rounded-[18px] border-2 px-3.5 sm:px-4 py-2.5 sm:py-3 text-left text-[15px] sm:text-[15.5px] font-semibold leading-relaxed transition-transform duration-150 ${
                   disabled ? 'cursor-default' : 'hover:-translate-y-[1px] active:translate-y-0'
                 }`}
               >
                 <span
                   style={ltStyle}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-colors"
+                  className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full text-[13px] sm:text-sm font-bold transition-colors"
                 >
                   {choiceKey}
                 </span>
@@ -535,7 +535,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
             Không có câu nào trong bộ lọc này.
           </p>
         ) : (
-          <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 py-1 px-0.5">
+          <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-6 gap-2 py-1 px-0.5">
             {filteredIndices.map((idx) => {
               const q = questions[idx];
               const isCurrent = layout === 'single' && idx === currentIndex;
@@ -575,7 +575,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
                     ...btnStyle,
                     boxShadow: isCurrent ? '0 0 0 2px var(--brand)' : undefined,
                   }}
-                  className="relative h-9 rounded-[12px] border-2 font-mono text-xs font-bold tabular-nums transition-transform active:scale-95"
+                  className="relative h-10 sm:h-9 rounded-[12px] border-2 font-mono text-xs font-bold tabular-nums transition-transform active:scale-95"
                 >
                   {idx + 1}
                   {q.flagged && (
@@ -832,14 +832,14 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
   const activeQ = questions[currentIndex];
 
   return (
-    <div className="min-h-screen flex flex-col pb-20 lg:pb-10">
+    <div className="min-h-[100dvh] flex flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:pb-10">
       {/* Compact sticky top bar */}
       <header
-        className="sticky top-0 z-30 border-b-2"
+        className="sticky top-0 z-30 border-b-2 safe-top safe-x"
         style={{ backgroundColor: 'var(--head)', borderColor: 'var(--line)' }}
       >
-        <div className="mx-auto flex h-[58px] max-w-[1220px] items-center justify-between gap-3 sm:gap-6 px-4 sm:px-6">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="mx-auto flex h-[54px] sm:h-[58px] max-w-[1220px] items-center justify-between gap-2 sm:gap-6 px-3.5 sm:px-6">
+          <div className="flex flex-1 items-center gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={onBackToLibrary}
@@ -854,9 +854,11 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
               <OldIcon name="book" onBrand className="h-5 w-5" />
               <span className="hidden sm:inline">Mục lục</span>
             </button>
-            <TomatoMascot size="sm" className="hidden sm:inline-block !h-[30px] !w-[32px]" />
+            <span className="hidden sm:inline-flex shrink-0">
+              <TomatoMascot size="sm" className="h-[30px] w-[32px]" />
+            </span>
             <h1
-              className="font-display text-sm sm:text-[16px] font-bold truncate"
+              className="font-display text-[14.5px] sm:text-[16px] font-bold truncate min-w-0"
               style={{ color: 'var(--text)' }}
             >
               {examName}
@@ -877,7 +879,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onToggleTheme}
@@ -894,7 +896,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
             <button
               type="button"
               onClick={onSubmitExam}
-              className="pastel-btn inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap"
+              className="pastel-btn inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold whitespace-nowrap"
               style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
             >
               <OldIcon name="check" bare className="h-3.5 w-3.5" />
@@ -903,7 +905,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
           </div>
         </div>
 
-        <div className="h-[6px] w-full overflow-hidden" style={{ backgroundColor: 'var(--stat-bg)' }}>
+        <div className="h-[5px] sm:h-[6px] w-full overflow-hidden" style={{ backgroundColor: 'var(--stat-bg)' }}>
           <div
             className="h-full w-full rounded-r-full transition-transform duration-200 origin-left"
             style={{
@@ -915,10 +917,10 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
       </header>
 
       {/* Main EduQuiz Two-Column Workspace */}
-      <main className="mx-auto w-full max-w-[1220px] flex-1 px-4 sm:px-6 pt-5 sm:pt-7">
+      <main className="mx-auto w-full max-w-[1220px] flex-1 safe-x px-3.5 sm:px-6 pt-4 sm:pt-7">
         {/* Mobile stats */}
         <div
-          className="mb-4 flex sm:hidden items-center justify-between text-xs font-bold tabular-nums"
+          className="mb-3 flex sm:hidden items-center justify-between text-xs font-bold tabular-nums"
           style={{ color: 'var(--muted)' }}
         >
           <span className="inline-flex items-center gap-1 font-mono" style={{ color: 'var(--text)' }}>
@@ -931,18 +933,19 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
           {/* Left Question Stage */}
           <section className="lg:col-span-8 min-w-0">
             {questions.length === 0 ? (
-              <div className="pastel-card rounded-[26px] p-10 text-center text-sm font-semibold" style={{ color: 'var(--muted)' }}>
+              <div className="pastel-card rounded-[22px] sm:rounded-[26px] p-8 sm:p-10 text-center text-sm font-semibold" style={{ color: 'var(--muted)' }}>
                 Không có câu hỏi nào để hiển thị.
               </div>
             ) : layout === 'single' && activeQ ? (
               <>
                 {renderQuestionCard(activeQ, currentIndex)}
 
-                <div className="mt-4 flex items-center justify-between gap-4">
+                {/* Desktop navigation row */}
+                <div className="mt-4 hidden lg:flex items-center justify-between gap-4">
                   <button
                     type="button"
                     disabled={currentIndex === 0}
@@ -987,6 +990,21 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
                     </button>
                   )}
                 </div>
+
+                {/* Mobile submit button on last question */}
+                {currentIndex === questions.length - 1 && (
+                  <div className="mt-4 lg:hidden">
+                    <button
+                      type="button"
+                      onClick={onSubmitExam}
+                      className="pastel-btn w-full inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold"
+                      style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
+                    >
+                      <OldIcon name="star" onBrand className="h-6 w-6" />
+                      <span>{submitted ? 'Xem kết quả' : 'Nộp bài'}</span>
+                    </button>
+                  </div>
+                )}
               </>
             ) : (
               <div className="space-y-4">
@@ -1022,50 +1040,52 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
 
       {/* Mobile Compact Bottom Bar */}
       <div
-        className="fixed bottom-0 inset-x-0 z-30 lg:hidden h-14 border-t-2 px-3 flex items-center justify-between gap-2"
+        className="fixed bottom-0 inset-x-0 z-30 lg:hidden border-t-2 safe-bottom safe-x"
         style={{ backgroundColor: 'var(--head)', borderColor: 'var(--line)' }}
       >
-        <button
-          type="button"
-          disabled={layout !== 'single' || currentIndex === 0}
-          onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-          className="inline-flex h-10 items-center justify-center gap-1 rounded-full border-2 px-3 text-xs font-bold disabled:opacity-40 whitespace-nowrap"
-          style={{
-            backgroundColor: 'var(--card)',
-            borderColor: 'var(--line)',
-            color: 'var(--text)',
-          }}
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Trước</span>
-        </button>
+        <div className="h-14 px-3 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            disabled={layout !== 'single' || currentIndex === 0}
+            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            className="inline-flex h-10 items-center justify-center gap-1 rounded-full border-2 px-3.5 text-xs font-bold disabled:opacity-40 whitespace-nowrap"
+            style={{
+              backgroundColor: 'var(--card)',
+              borderColor: 'var(--line)',
+              color: 'var(--text)',
+            }}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Trước</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="inline-flex h-10 flex-1 max-w-[200px] items-center justify-center gap-1.5 rounded-full border-2 px-3 text-xs font-bold tabular-nums whitespace-nowrap"
-          style={{
-            backgroundColor: 'var(--stat-bg)',
-            borderColor: 'var(--line)',
-            color: 'var(--text)',
-          }}
-        >
-          <OldIcon name="chart" className="h-6 w-6" />
-          <span>
-            Câu {Math.min(currentIndex + 1, Math.max(1, questions.length))}/{questions.length}
-          </span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="inline-flex h-10 flex-1 max-w-[200px] items-center justify-center gap-1.5 rounded-full border-2 px-3 text-xs font-bold tabular-nums whitespace-nowrap"
+            style={{
+              backgroundColor: 'var(--stat-bg)',
+              borderColor: 'var(--line)',
+              color: 'var(--text)',
+            }}
+          >
+            <OldIcon name="chart" className="h-6 w-6" />
+            <span>
+              Câu {Math.min(currentIndex + 1, Math.max(1, questions.length))}/{questions.length}
+            </span>
+          </button>
 
-        <button
-          type="button"
-          disabled={layout !== 'single' || currentIndex >= questions.length - 1}
-          onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-          className="inline-flex h-10 items-center justify-center gap-1 rounded-full px-3 text-xs font-bold disabled:opacity-40 whitespace-nowrap"
-          style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
-        >
-          <span>Sau</span>
-          <ArrowRight className="h-4 w-4" />
-        </button>
+          <button
+            type="button"
+            disabled={layout !== 'single' || currentIndex >= questions.length - 1}
+            onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
+            className="inline-flex h-10 items-center justify-center gap-1 rounded-full px-3.5 text-xs font-bold disabled:opacity-40 whitespace-nowrap"
+            style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
+          >
+            <span>Sau</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Slide-Up Drawer */}
@@ -1077,7 +1097,7 @@ export const QuizWorkspace: React.FC<QuizWorkspaceProps> = ({
           }}
         >
           <div
-            className="w-full max-h-[84vh] overflow-y-auto rounded-t-[28px] border-t-2 p-5 shadow-2xl animate-fade-in"
+            className="w-full max-h-[86dvh] overflow-y-auto rounded-t-[28px] border-t-2 p-4 sm:p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] shadow-2xl animate-fade-in"
             style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)' }}
           >
             <div className="mb-3 flex items-center justify-between">

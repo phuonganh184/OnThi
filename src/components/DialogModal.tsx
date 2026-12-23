@@ -50,7 +50,7 @@ export const DialogModal: React.FC<DialogModalProps> = ({ config, onResolve }) =
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-[380px] rounded-[28px] border-2 p-6 shadow-2xl animate-fade-in"
+        className="w-full max-w-[380px] max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] border-2 p-5 sm:p-6 shadow-2xl animate-fade-in"
         style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--text)' }}
       >
         <h3 className="flex items-center gap-2 font-display text-[19px] font-bold">
@@ -142,7 +142,7 @@ export const ImageZoomModal: React.FC<ImageZoomModalProps> = ({ src, onClose }) 
         type="button"
         onClick={onClose}
         aria-label="Đóng ảnh"
-        className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
+        className="absolute top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
       >
         <OldIcon name="cross" bare className="h-4 w-4" />
       </button>

@@ -118,6 +118,78 @@ jobs:
           PYEOF
           fi
 
+      - name: Configure Android safe-area insets
+        run: |
+          python3 - << 'PYEOF'
+          import glob, re
+
+          matches = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          if not matches:
+              raise SystemExit("MainActivity.java not found")
+          path = matches[0]
+          with open(path, "r", encoding="utf-8") as f:
+              orig = f.read()
+          m = re.search(r"package\s+([a-zA-Z0-9_.]+)\s*;", orig)
+          pkg = m.group(1) if m else "com.onthi.tracnghiem"
+
+          java = f"""package {pkg};
+
+          import android.content.res.Configuration;
+          import android.graphics.Color;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.View;
+          import androidx.core.graphics.Insets;
+          import androidx.core.view.ViewCompat;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+            @Override
+            public void onCreate(Bundle savedInstanceState) {{
+              super.onCreate(savedInstanceState);
+              boolean isNight =
+                  (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                      == Configuration.UI_MODE_NIGHT_YES;
+              int barColor = Color.parseColor(isNight ? "#372b30" : "#fffaf5");
+
+              getWindow().getDecorView().setBackgroundColor(barColor);
+              if (Build.VERSION.SDK_INT < 35) {{
+                getWindow().setStatusBarColor(barColor);
+                getWindow().setNavigationBarColor(barColor);
+              }}
+
+              WindowInsetsControllerCompat controller =
+                  WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              if (controller != null) {{
+                controller.setAppearanceLightStatusBars(!isNight);
+                controller.setAppearanceLightNavigationBars(!isNight);
+              }}
+
+              View root = findViewById(android.R.id.content);
+              if (root != null) {{
+                root.setBackgroundColor(barColor);
+                ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {{
+                  Insets insets = windowInsets.getInsets(
+                      WindowInsetsCompat.Type.systemBars()
+                          | WindowInsetsCompat.Type.displayCutout()
+                          | WindowInsetsCompat.Type.ime()
+                  );
+                  v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+                  return WindowInsetsCompat.CONSUMED;
+                }});
+                ViewCompat.requestApplyInsets(root);
+              }}
+            }}
+          }}
+          """
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(java)
+          print("Updated", path)
+          PYEOF
+
       - name: Configure Android SDK and build debug APK
         run: |
           if [ -n "$ANDROID_HOME" ]; then

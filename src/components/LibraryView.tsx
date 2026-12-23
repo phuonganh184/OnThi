@@ -52,25 +52,30 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
 
       {/* Top header with original tomato mascot & graduation cap */}
       <header
-        className="sticky top-0 z-30 h-16 border-b-2"
+        className="sticky top-0 z-30 border-b-2 safe-top safe-x"
         style={{ backgroundColor: 'var(--head)', borderColor: 'var(--line)' }}
       >
-        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-[1160px] items-center justify-between gap-2.5 sm:gap-8 px-3.5 sm:px-6">
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               setActiveTab('library');
             }}
-            className="flex items-center gap-2.5 font-display text-[17px] sm:text-[19px] font-bold tracking-tight whitespace-nowrap shrink-0"
+            className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 font-display text-[17px] sm:text-[19px] font-bold tracking-tight"
             style={{ color: 'var(--text)' }}
           >
-            <TomatoMascot size="sm" />
-            <span className="truncate">Hệ Thống Ôn Thi Trắc Nghiệm</span>
-            <OldIcon name="grad" className="hidden sm:inline-flex h-[26px] w-[26px]" />
+            <TomatoMascot size="sm" className="h-[30px] w-[32px] sm:h-[34px] sm:w-[36px]" />
+            <span className="truncate">
+              <span className="sm:hidden">Ôn Thi Trắc Nghiệm</span>
+              <span className="hidden sm:inline">Hệ Thống Ôn Thi Trắc Nghiệm</span>
+            </span>
+            <span className="hidden sm:inline-flex shrink-0">
+              <OldIcon name="grad" className="h-[26px] w-[26px]" />
+            </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-bold">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-bold shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
@@ -106,7 +111,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             onClick={onToggleTheme}
             aria-label="Đổi giao diện sáng/tối"
             title="Đổi giao diện sáng/tối"
-            className="pastel-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2"
+            className="pastel-btn flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2"
             style={{
               backgroundColor: 'var(--card)',
               borderColor: 'var(--line)',
@@ -118,13 +123,16 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 sm:px-6 py-7 lg:py-9">
+      <main className="mx-auto w-full max-w-[1160px] flex-1 safe-x px-3.5 sm:px-6 pt-4 sm:pt-7 lg:pt-9 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))]">
         {/* Mobile tabs */}
-        <div className="mb-5 flex md:hidden items-center gap-1 rounded-full border-2 p-1 w-fit" style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)' }}>
+        <div
+          className="mb-4 grid grid-cols-2 md:hidden items-center gap-1 rounded-full border-2 p-1 w-full sm:w-fit"
+          style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)' }}
+        >
           <button
             type="button"
             onClick={() => setActiveTab('library')}
-            className="px-4 py-1.5 text-xs font-bold rounded-full whitespace-nowrap shrink-0 transition-colors"
+            className="px-4 py-2 text-[13px] font-bold rounded-full whitespace-nowrap transition-colors"
             style={{
               backgroundColor: activeTab === 'library' ? 'var(--brand)' : 'transparent',
               color: activeTab === 'library' ? 'var(--on-brand)' : 'var(--muted)',
@@ -135,7 +143,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('guide')}
-            className="px-4 py-1.5 text-xs font-bold rounded-full whitespace-nowrap shrink-0 transition-colors"
+            className="px-4 py-2 text-[13px] font-bold rounded-full whitespace-nowrap transition-colors"
             style={{
               backgroundColor: activeTab === 'guide' ? 'var(--brand)' : 'transparent',
               color: activeTab === 'guide' ? 'var(--on-brand)' : 'var(--muted)',
@@ -146,33 +154,38 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         </div>
 
         {activeTab === 'library' ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
             {/* Left column: Exam Library */}
-            <section className="lg:col-span-8 pastel-card rounded-[26px] p-5 sm:p-6">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2.5 font-display text-xl font-bold" style={{ color: 'var(--text)' }}>
-                  <OldIcon name="book" className="h-8 w-8" />
+            <section className="lg:col-span-8 pastel-card rounded-[22px] sm:rounded-[26px] p-4 sm:p-6">
+              <div className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                <h2 className="flex items-center gap-2 sm:gap-2.5 font-display text-[18px] sm:text-xl font-bold" style={{ color: 'var(--text)' }}>
+                  <OldIcon name="book" className="h-7 w-7 sm:h-8 sm:w-8" />
                   <span>Mục lục đề thi</span>
                 </h2>
-                <span className="text-sm font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
+                <span className="text-[13px] sm:text-sm font-semibold tabular-nums" style={{ color: 'var(--muted)' }}>
                   {library.length} đề đã lưu
                 </span>
               </div>
 
               {library.length === 0 ? (
-                <div className="py-8 text-center">
-                  <TomatoMascot size="md" className="mx-auto mb-3" />
-                  <p className="font-display text-lg font-bold" style={{ color: 'var(--text)' }}>
-                    Chưa có đề nào hết á. Thêm file Word bên cạnh nhé!
+                <div className="py-4 sm:py-8 text-center">
+                  <div className="hidden lg:block mb-3">
+                    <TomatoMascot size="md" className="mx-auto" />
+                  </div>
+                  <p className="font-display text-[17px] sm:text-lg font-bold leading-snug" style={{ color: 'var(--text)' }}>
+                    Chưa có đề nào hết á!
                   </p>
-                  <p className="mt-1.5 max-w-md mx-auto text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                    Bạn cũng có thể mở thử đề mẫu để trải nghiệm ngay giao diện làm bài mới.
+                  <p className="mt-1.5 max-w-md mx-auto text-[13.5px] sm:text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                    Thêm file Word{' '}
+                    <span className="lg:hidden">bên dưới</span>
+                    <span className="hidden lg:inline">bên cạnh</span>{' '}
+                    để bắt đầu, hoặc mở thử đề mẫu để trải nghiệm ngay.
                   </p>
-                  <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       onClick={triggerUpload}
-                      className="pastel-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap"
+                      className="hidden lg:inline-flex pastel-btn items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap"
                       style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
                     >
                       <span>Chọn file .docx</span>
@@ -180,7 +193,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     <button
                       type="button"
                       onClick={onTrySample}
-                      className="pastel-btn inline-flex items-center gap-2 rounded-full border-2 px-5 py-2.5 text-sm font-bold whitespace-nowrap"
+                      className="pastel-btn inline-flex items-center justify-center gap-2 rounded-full border-2 px-5 py-2.5 text-[13.5px] sm:text-sm font-bold whitespace-nowrap"
                       style={{
                         backgroundColor: 'var(--stat-bg)',
                         borderColor: 'var(--line)',
@@ -295,40 +308,40 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                             )}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
                             <button
                               type="button"
                               onClick={() => onOpenExam(exam.id)}
-                              className="pastel-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-bold whitespace-nowrap"
+                              className="pastel-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] sm:text-sm font-bold whitespace-nowrap"
                               style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
                             >
-                              <OldIcon name="play" onBrand className="h-6 w-6" />
+                              <OldIcon name="play" onBrand className="h-5 w-5 sm:h-6 sm:w-6" />
                               <span>{openLabel}</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => onRenameExam(exam.id)}
-                              className="inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:opacity-85"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors hover:opacity-85"
                               style={{
                                 backgroundColor: 'transparent',
                                 borderColor: 'var(--line)',
                                 color: 'var(--text)',
                               }}
                             >
-                              <OldIcon name="pencil" className="h-6 w-6" />
+                              <OldIcon name="pencil" className="h-5 w-5 sm:h-6 sm:w-6" />
                               <span>Đổi tên</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => onDeleteExam(exam.id)}
-                              className="inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors hover:opacity-85"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors hover:opacity-85"
                               style={{
                                 backgroundColor: 'transparent',
                                 borderColor: 'var(--line)',
                                 color: 'var(--bad-text)',
                               }}
                             >
-                              <OldIcon name="trash" className="h-6 w-6" />
+                              <OldIcon name="trash" className="h-5 w-5 sm:h-6 sm:w-6" />
                               <span>Xóa</span>
                             </button>
                           </div>
@@ -353,7 +366,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   setDragging(false);
                   handleFiles(e.dataTransfer.files);
                 }}
-                className="rounded-[24px] border-[2.5px] border-dashed p-6 text-center transition-colors"
+                className="rounded-[22px] sm:rounded-[24px] border-[2.5px] border-dashed p-5 sm:p-6 text-center transition-colors"
                 style={{
                   borderColor: 'var(--brand)',
                   backgroundColor: dragging ? 'var(--stat-bg)' : 'var(--hover)',
@@ -361,7 +374,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 }}
               >
                 <TomatoMascot size="md" className="mx-auto mb-2" />
-                <h2 className="font-display text-lg font-bold" style={{ color: 'var(--text)' }}>
+                <h2 className="font-display text-[17px] sm:text-lg font-bold" style={{ color: 'var(--text)' }}>
                   Thêm đề mới từ file Word nè
                 </h2>
                 <p className="mt-1.5 text-[13px] font-semibold leading-relaxed" style={{ color: 'var(--muted)' }}>
@@ -372,7 +385,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   type="button"
                   disabled={isUploading}
                   onClick={triggerUpload}
-                  className="pastel-btn mt-5 w-full rounded-full px-5 py-3 text-[15px] font-bold disabled:opacity-60"
+                  className="pastel-btn mt-4 sm:mt-5 w-full rounded-full px-5 py-3 text-[14.5px] sm:text-[15px] font-bold disabled:opacity-60"
                   style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}
                 >
                   {isUploading ? 'Đang đọc file...' : 'Chọn file .docx'}
@@ -406,9 +419,9 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             </aside>
           </div>
         ) : (
-          <section className="max-w-3xl pastel-card rounded-[26px] p-6 sm:p-8">
-            <h1 className="flex items-center gap-2.5 font-display text-2xl font-bold" style={{ color: 'var(--text)' }}>
-              <OldIcon name="book" className="h-8 w-8" />
+          <section className="max-w-3xl pastel-card rounded-[22px] sm:rounded-[26px] p-4 sm:p-8">
+            <h1 className="flex items-center gap-2 sm:gap-2.5 font-display text-[19px] sm:text-2xl font-bold leading-snug" style={{ color: 'var(--text)' }}>
+              <OldIcon name="book" className="h-7 w-7 sm:h-8 sm:w-8" />
               <span>Hướng dẫn định dạng file Word (.docx)</span>
             </h1>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>

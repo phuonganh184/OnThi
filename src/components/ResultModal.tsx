@@ -55,7 +55,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
       <div
         role="dialog"
         aria-modal="true"
-        className="w-full max-w-[400px] rounded-[28px] border-2 p-6 sm:p-7 text-center shadow-2xl animate-fade-in"
+        className="w-full max-w-[400px] max-h-[90dvh] overflow-y-auto rounded-[24px] sm:rounded-[28px] border-2 p-5 sm:p-7 text-center shadow-2xl animate-fade-in"
         style={{ backgroundColor: 'var(--card)', borderColor: 'var(--line)', color: 'var(--text)' }}
       >
         <TomatoMascot size="lg" className="mx-auto mb-1.5" />
